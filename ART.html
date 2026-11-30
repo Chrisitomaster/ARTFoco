@@ -751,7 +751,7 @@ const GRUPOS_SEED = [
  // de una etapa no cabe en 2000 caracteres, se usa el resumen de cada labor (ver etapas()).
  {id:"g-ventanas",nombre:"Movimiento, instalación, reparación y sellado de ventanas", orden:20},
  {id:"g-herram",  nombre:"Corte y carpintería con herramientas", orden:40},
- {id:"g-rasgos",  nombre:"Pulido, reparación, estanqueidad e impermeabilización de rasgos", orden:60},
+ {id:"g-rasgos",  nombre:"Demolición y pulido de hormigón, reparación, estanqueidad e impermeabilización de rasgos", orden:60},
  {id:"g-limpieza",nombre:"Orden, aseo y limpieza", orden:90},
  // Partida de izaje: dos etapas acopladas para que el consolidado quepa en 13.
  {id:"g-iz-prep", nombre:"Preparación de la maniobra de izaje", orden:82},
@@ -847,16 +847,35 @@ const LABORES_SEED = [
     "del sector y dejar el banco ordenado.",
   peligros:[1,2,3,6,9,13,17,18,27,28], check:{4:"si",12:"si",6:"si"}},
 
- {id:"l-pulido",  nombre:"Pulido de rasgos con pulidora de hormigón y picado de hormigón con cango",
-  corto:"pulido y picado de hormigón", orden:60, grupo:"g-rasgos",
-  breve:"Antes: humectar, delimitar y probar el sello del respirador P100. Durante: pulir o picar con captación de polvo, careta, protector auditivo y guantes anti vibración, rotando el puesto. Después: escombros humectados, sin barrer en seco.",
-  detalle:"Antes: humectar la superficie a intervenir, delimitar y señalizar el sector, y verificar el respirador "+
-    "doble vía con filtros P100 haciendo la prueba de sello; revisar la pulidora, el cango y sus extensiones. "+
-    "Durante: pulir o picar manteniendo la captación de polvo cuando esté disponible y humectando de nuevo si se "+
-    "levanta polvo; usar careta facial, protector auditivo y guantes anti vibración, y rotar el puesto de trabajo "+
-    "para limitar el tiempo de exposición a sílice y vibraciones. Después: humectar y retirar los escombros sin "+
-    "barrer en seco, limpiar el equipo y guardar los filtros del respirador protegidos del polvo.",
-  peligros:[1,2,3,6,12,13,15,17,18,27,28], check:{4:"si",12:"si"}},
+ // Canguero-pulidor: pule y demuele. El picado con cango pasó a la demolición (l-demol).
+ {id:"l-pulido",  nombre:"Pulido de rasgos con pulidora de hormigón",
+  corto:"pulido de rasgos", orden:60, grupo:"g-rasgos",
+  breve:"Antes: humectar, delimitar, traje Tyvek, full face o media careta con prueba de sello y antiparras. Durante: pulir con captación de polvo, protector auditivo y guantes anti vibración, rotando el puesto. Después: escombros humectados, sin barrer en seco.",
+  detalle:"Antes: humectar la superficie a intervenir, delimitar y señalizar el sector, y vestir traje Tyvek, "+
+    "máscara full face o media careta con filtros P100 según el caso, haciendo la prueba de sello, y antiparras; "+
+    "revisar la pulidora y su extensión. Durante: pulir manteniendo la captación de polvo cuando esté disponible y "+
+    "humectando de nuevo si se levanta polvo; usar protector auditivo y guantes anti vibración, y rotar el puesto "+
+    "de trabajo para limitar el tiempo de exposición a sílice y vibraciones. Después: humectar y retirar los "+
+    "escombros sin barrer en seco, limpiar el equipo y guardar los filtros protegidos del polvo.",
+  peligros:[1,2,3,6,12,13,15,17,18,27,28], check:{4:"si",12:"si"},
+  checkObs:{4:"traje Tyvek, máscara full face o media careta con filtros P100 según el caso y antiparras"}},
+
+ /* Demolición con cango. Las aguas servidas de cañerías y alcantarillado van como 10 y 30:
+    el catálogo de Foco no tiene un peligro biológico. Sin comentario en la etapa previa 2,
+    que en el peor caso ya llega cerca de su límite de 500. */
+ {id:"l-demol",
+  nombre:"Demolición y picado de hormigón con cango en rasgos, muros y losas: rectificación de rasgos, búsqueda de filtraciones y destape de cañerías y alcantarillado",
+  corto:"demolición con cango", orden:61, grupo:"g-rasgos",
+  breve:"Antes: ubicar cañerías y líneas embutidas, segregar el nivel inferior, humectar; Tyvek, full face o media careta y antiparras. Durante: cango con ambas manos, humectando y rotando el puesto; aguas servidas con guantes de nitrilo. Después: escombros al acopio y aberturas tapadas.",
+  detalle:"Antes: identificar cañerías, ductos y líneas eléctricas embutidas en el muro o la losa, delimitar y "+
+    "señalizar el sector y el nivel inferior, humectar la superficie y revisar el cango, su puntero y la extensión; "+
+    "vestir traje Tyvek, máscara full face o media careta con filtros P100 según el caso y antiparras. Durante: picar "+
+    "sujetando el cango con ambas manos, humectando para no levantar polvo y rotando el puesto por las vibraciones; "+
+    "en cañerías o alcantarillado con aguas servidas, usar guantes de nitrilo y evitar el contacto con la piel; si se "+
+    "abre la losa, tapar y señalizar la abertura de inmediato. Después: retirar los escombros humectados al acopio "+
+    "segregado y lavarse las manos antes de comer.",
+  peligros:[1,2,3,6,9,10,12,13,15,17,18,27,28,30], check:{2:"si",4:"si",12:"si"},
+  checkObs:{4:"traje Tyvek, máscara full face o media careta con filtros P100 según el caso y antiparras"}},
 
  {id:"l-estanq",  nombre:"Pruebas de estanqueidad: sellado de despiches con cinta y llenado de agua",
   corto:"pruebas de estanqueidad", orden:70, grupo:"g-rasgos",
@@ -1057,6 +1076,8 @@ const LABORES_REPARACION=["l-rep-termo","l-rep-pvc","l-rep-ajuste"];
 const CARGO_LABORES = {
  "jornal":["l-mov","l-aseo-det",...LABORES_REPARACION],
  "pulidor":["l-mov","l-pulido","l-aseo-det",...LABORES_REPARACION],
+ // Después de "pulidor": un "Canguero-pulidor" calza con las dos y gana esta.
+ "canguero":["l-pulido","l-demol"],
  "ventanero":["l-instal","l-sellos",...LABORES_REPARACION],
  "carpintero":["l-mov","l-corte","l-carpint","l-aseo-det",...LABORES_REPARACION],
  "terminaciones":["l-estanq","l-imperm"],
@@ -1069,7 +1090,8 @@ const CARGO_LABORES = {
 const PERSONAS_SEED = [
  ["M.N","Jornal",                 ["l-mov","l-imperm","l-aseo-det",...LABORES_REPARACION],  ["l-albanil"]],
  ["A.T","Ayudante de Carpintero", ["l-mov","l-corte","l-carpint","l-imperm","l-aseo-det",...LABORES_REPARACION], ["l-instal"]],
- ["A.O","Jornal Pulidor",         ["l-mov","l-pulido","l-aseo-det",...LABORES_REPARACION],  []],
+ // A.O ya no está en la obra: queda inactivo, sin borrarse, por si vuelve.
+ ["A.O","Jornal Pulidor",         ["l-mov","l-pulido","l-aseo-det",...LABORES_REPARACION],  [], null, {activo:false}],
  ["A.C","Por definir",            ["l-estanq"],                               []],
  ["C.F","Por definir",            ["l-estanq","l-imperm"],                    []],
  ["C.R","Ventanero",              ["l-instal","l-sellos",...LABORES_REPARACION],  []],
@@ -1080,9 +1102,11 @@ const PERSONAS_SEED = [
  // de izaje está activa. Sus labores entran por la partida, no por la persona.
  ["Operador camión pluma","Subcontrato", [], [], "izaje"],
  ["Rigger / señalero",    "Subcontrato", [], [], "izaje"],
- ["Conductor camión",     "Subcontrato", [], [], "izaje"]
+ ["Conductor camión",     "Subcontrato", [], [], "izaje"],
+ // Pule y demuele en rasgos, muros y losas. Nombre genérico hasta cargar sus iniciales.
+ ["Canguero-pulidor",     "Canguero-pulidor", ["l-pulido","l-demol"], []]
 ].map((p,i)=>Object.assign({id:"p"+(i+1), rut:"", nombre:p[0], cargo:p[1],
-                principales:p[2], parciales:p[3], activo:true}, p[4]?{partida:p[4]}:{}));
+                principales:p[2], parciales:p[3], activo:true}, p[4]?{partida:p[4]}:{}, p[5]||{}));
 
 /* Labores nuevas que se suman a personas que ya están en la nómina del teléfono. Solo se
    agregan (nunca se quita nada) y solo si la persona sigue siendo la de fábrica, por id y
@@ -1094,7 +1118,9 @@ const ASIGNACIONES={
     p1:["M.N",["l-aseo-det",...LABORES_REPARACION]],
     p2:["A.T",["l-aseo-det",...LABORES_REPARACION]],
     p3:["A.O",["l-aseo-det",...LABORES_REPARACION]],
-    p6:["C.R",LABORES_REPARACION], p7:["F.A",LABORES_REPARACION], p8:["C.Ñ",LABORES_REPARACION]}};
+    p6:["C.R",LABORES_REPARACION], p7:["F.A",LABORES_REPARACION], p8:["C.Ñ",LABORES_REPARACION]},
+  // Una tanda también puede cambiar datos de la persona (tercer elemento).
+  "v20-canguero":{ p3:["A.O",[],{activo:false}] }};
 
 /* ---------- 3. ESTADO ---------- */
 
@@ -1106,8 +1132,8 @@ const MAX_ETAPA=2000;
    actualiza esas tres cosas en los datos ya guardados en el teléfono. Sin esto, el
    catálogo que se creó la primera vez se queda congelado y las mejoras nunca llegan.
    Nunca toca personas, ART guardados ni el borrador en curso. */
-const CAT_VER=19;
-const APP_VER="v22";
+const CAT_VER=20;
+const APP_VER="v23";
 // Foco amplió "Trabajo a realizar" a 2000 caracteres, y "Nombre del proceso o
 // instructivo" también acepta 2000.
 const MAX_TRABAJO=2000;
@@ -1215,16 +1241,17 @@ function migrarCatalogo(raw){
   DB.asignaciones=DB.asignaciones||[];
   Object.keys(ASIGNACIONES).forEach(tanda=>{
     if(DB.asignaciones.includes(tanda)) return;
-    Object.entries(ASIGNACIONES[tanda]).forEach(([pid,[nombre,ids]])=>{
+    Object.entries(ASIGNACIONES[tanda]).forEach(([pid,[nombre,ids,cambios]])=>{
       const p=(DB.personas||[]).find(x=>x.id===pid && x.nombre===nombre);
       if(!p) return;
+      if(cambios) Object.assign(p,cambios);
       p.principales=p.principales||[]; p.parciales=p.parciales||[];
       ids.forEach(id=>{ if(!p.principales.includes(id) && !p.parciales.includes(id)) p.principales.push(id); });
     });
     DB.asignaciones.push(tanda);
   });
 
-  const PERSONAS_NUEVAS=["p9","p10","p11","p12"];
+  const PERSONAS_NUEVAS=["p9","p10","p11","p12","p13"];
   DB.personas=DB.personas||[];
   PERSONAS_SEED.filter(p=>PERSONAS_NUEVAS.includes(p.id) && !DB.personas.some(x=>x.id===p.id))
     .forEach(p=>DB.personas.push(JSON.parse(JSON.stringify(p))));
@@ -1356,7 +1383,9 @@ function laboresActivas(d){
   if(partidasActivas(d).includes("izaje"))
     DB.labores.filter(l=>l.partida==="izaje").forEach(l=>set.add(l.id));
   Object.keys(d.presentes).forEach(pid=>{
-    const p=per(pid); if(p && !personaEnPartida(p,d)) return;
+    // Una persona inactiva (dada de baja en Personal) no cuenta aunque haya quedado
+    // marcada en el borrador.
+    const p=per(pid); if(p && (!personaEnPartida(p,d) || p.activo===false)) return;
     (d.presentes[pid]||[]).forEach(lid=>{
       const l=lab(lid); if(l && laborEnPartida(l,d)) set.add(lid);
     });
@@ -1439,7 +1468,7 @@ function etapas(d){
 }
 function cap(t){ return t ? t.charAt(0).toUpperCase()+t.slice(1) : t; }
 function personasPresentes(d){
-  return DB.personas.filter(p=>d.presentes[p.id] && personaEnPartida(p,d));
+  return DB.personas.filter(p=>d.presentes[p.id] && personaEnPartida(p,d) && p.activo!==false);
 }
 // RCO: los que activa cada peligro presente, más overrides manuales.
 function rcoCalc(d){
