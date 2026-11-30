@@ -99,7 +99,7 @@ la unión de todos. Los grupos que vienen armados:
 | Accesos y desplazamientos en obra | ingreso a obra + traslado y escaleras + retiro de obra |
 | Movimiento, instalación, reparación y sellado de ventanas | traslado + instalación + cambio de termopaneles + reparación de PVC + cuadratura y funcionamiento + sellos en altura + sellado en primeros pisos |
 | Corte y carpintería con herramientas | corte con esmeril + carpintería en madera |
-| Pulido, reparación, estanqueidad e impermeabilización de rasgos | pulido y picado + pruebas de estanqueidad + Sikatop 107 Seal + albañilería |
+| Demolición y pulido de hormigón, reparación, estanqueidad e impermeabilización de rasgos | pulido + demolición con cango + pruebas de estanqueidad + Sikatop 107 Seal + albañilería |
 | Orden, aseo y limpieza | limpieza de ventanas y celosías + orden y aseo (o el aseo detallado) |
 
 Ventanas y rasgos van en **una etapa cada uno** porque en Foco las medidas de cada peligro se marcan
@@ -199,7 +199,8 @@ actualización del catálogo no las pisa.
 | 30 | Sellos exteriores **en altura** con pistola calafatera y silicona | C.R, F.A, C.Ñ |
 | 40 | Corte de tornillos, enfierradura y rasgos con esmeril angular | A.T |
 | 50 | Carpintería en madera: sierra circular, serrucho, tizador | A.T |
-| 60 | Pulido de rasgos con pulidora de hormigón y picado con cango | A.O |
+| 60 | Pulido de rasgos con pulidora de hormigón | Canguero-pulidor |
+| 61 | Demolición y picado de hormigón con cango en rasgos, muros y losas: rectificación de rasgos, búsqueda de filtraciones, destape de cañerías y alcantarillado | Canguero-pulidor |
 | 70 | Pruebas de estanqueidad: cinta de aluminio y llenado de agua | A.C, C.F |
 | 75 | Impermeabilización con Sikatop 107 Seal, mezclador eléctrico y brocha | M.N, A.T, C.F |
 | 80 | Rectificación de rasgos y albañilería EIFS | M.N (parcial — hoy nadie fijo) |
@@ -219,8 +220,18 @@ Las labores nuevas se sumaron a la nómina del teléfono al actualizar a la v21,
 solo a las personas de fábrica que siguen con su nombre. Un borrador que ya estaba en curso no
 cambia: hay que desmarcar y volver a marcar a esas personas en el Paso 2.
 
-Cargos: M.N jornal · A.T ayudante de carpintero · A.O jornal pulidor · C.R, F.A y C.Ñ ventaneros ·
-A.C y C.F por definir.
+Cargos: M.N jornal · A.T ayudante de carpintero · C.R, F.A y C.Ñ ventaneros · M.P maestra
+polifuncional · canguero-pulidor (nombre genérico hasta cargar sus iniciales en Personal) · A.C y
+C.F por definir. **A.O** (jornal pulidor) quedó **inactivo** en la v23: no aparece en el Paso 2 ni
+cuenta en el ART aunque haya quedado marcado en un borrador, y se puede reactivar en Personal.
+Las filas de arriba que lo nombran son lo que hacía mientras estaba activo.
+
+**Canguero-pulidor:** pule y demuele con cango todo lo de rasgos de ventanas y puertas ventana,
+y pica hormigón en muros y losas para buscar filtraciones o destapar alcantarillado. Las dos
+labores entran todos los días con él. Su EPP —traje Tyvek, máscara full face o media careta con
+filtros P100 según el caso, y antiparras— va en el texto de las dos labores y en el comentario de
+la etapa previa 4. Las aguas servidas se cubren con los peligros 10 y 30, porque Foco no tiene un
+peligro biológico, y el texto pide guantes de nitrilo y lavado de manos.
 
 Los únicos con trabajo en altura son **C.R**, **F.A** y **C.Ñ**, así que el RCO N°1 (caída por
 trabajos en altura) solo se enciende cuando alguno de los tres está marcado presente.
